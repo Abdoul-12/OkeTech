@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# OkeTech
 
-## Getting Started
+OkeTech est un prototype front-end de plateforme qui met en relation les développeurs africains, les investisseurs et les entreprises. Il centralise les profils professionnels, les projets technologiques, les opportunités et la messagerie.
 
-First, run the development server:
+## Fonctionnalités
+
+- pages publiques pour les développeurs, investisseurs et entreprises ;
+- catalogue filtrable de six projets ;
+- pages projet dynamiques accessibles par identifiant ;
+- inscription en trois étapes et connexion simulée par type de profil ;
+- dashboards développeur, investisseur et entreprise ;
+- publication front-end d'un projet avec bannière et documents ;
+- messagerie et signature de contrat simulées ;
+- pages FAQ, Contact, CGU, Confidentialité et Mentions légales ;
+- interface responsive pour ordinateur, tablette et téléphone.
+
+## Technologies
+
+- Next.js 16 avec App Router ;
+- React 19 ;
+- TypeScript ;
+- CSS global responsive.
+
+## Lancer le projet
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Ouvrir ensuite l'adresse indiquée dans le terminal, généralement `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Vérifications
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run typecheck
+npm run lint
+npm run test:routes
+npm run build
+```
 
-## Learn More
+## Parcours de démonstration
 
-To learn more about Next.js, take a look at the following resources:
+1. Ouvrir l'accueil et présenter les trois catégories d'utilisateurs.
+2. Consulter `/projets`, filtrer le catalogue et ouvrir plusieurs dossiers.
+3. Créer un compte en choisissant un profil.
+4. Montrer le dashboard correspondant.
+5. Depuis le dashboard développeur, publier un projet avec une bannière.
+6. Depuis un dossier projet, contacter son porteur via la messagerie.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Comptes de démonstration : n'importe quelle adresse contenant `investisseur` ouvre le dashboard investisseur ; une adresse contenant `entreprise` ouvre le dashboard entreprise ; les autres ouvrent le dashboard développeur. Le mot de passe doit contenir au moins six caractères.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Limites actuelles
 
-## Deploy on Vercel
+Cette version valide l'expérience front-end. L'authentification, la base de données, le stockage des documents, les paiements, les appels vidéo et l'envoi réel d'e-mails restent simulés. Ils devront être reliés à des services back-end avant une mise en production.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Structure principale
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `app/` : routes et pages de l'application ;
+- `components/` : composants partagés et interactifs ;
+- `lib/projects.ts` : source unique des projets de démonstration ;
+- `public/` : ressources visuelles ;
+- `tests/` : vérifications automatiques des routes essentielles.
